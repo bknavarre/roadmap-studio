@@ -1,40 +1,129 @@
 {
-  "lastSuccessfulRefresh": "2026-11-28T00:01:35.470414+00:00",
+  "lastSuccessfulRefresh": "2026-11-30T12:01:41.167558+00:00",
   "sourceRecords": 461,
   "roadmapLines": 592,
   "sources": {
     "Project": {
       "file": "PMO Daily Roadmunk - Projects.xlsx",
       "rows": 340,
-      "modifiedUtc": "2026-11-28T00:01:25.182287+00:00"
+      "modifiedUtc": "2026-11-30T12:01:30.795481+00:00"
     },
     "Demand": {
       "file": "PMO Daily Roadmunk - Demands.xlsx",
       "rows": 48,
-      "modifiedUtc": "2026-11-28T00:01:25.181996+00:00"
+      "modifiedUtc": "2026-11-30T12:01:30.795168+00:00"
     },
     "Enhancement": {
       "file": "PMO Daily Roadmunk - Enhancements.xlsx",
       "rows": 53,
-      "modifiedUtc": "2026-11-28T00:01:25.182287+00:00"
+      "modifiedUtc": "2026-11-30T12:01:30.795481+00:00"
     },
     "Idea": {
       "file": "PMO Daily Roadmunk - Ideas.xlsx",
       "rows": 20,
-      "modifiedUtc": "2026-11-28T00:01:25.182287+00:00"
+      "modifiedUtc": "2026-11-30T12:01:30.795481+00:00"
     }
   },
   "changes": {
     "new": 0,
-    "updated": 0,
+    "updated": 21,
     "deleted": 0
   },
   "changeRecords": {
     "new": [],
-    "updated": [],
+    "updated": [
+      "PRJ0024261",
+      "PRJ0032840",
+      "PRJ0035133",
+      "PRJ0035140",
+      "PRJ0035141",
+      "PRJ0035628",
+      "PRJ0035641",
+      "PRJ0035645",
+      "PRJ0036409",
+      "PRJ0036439",
+      "PRJ0036443",
+      "PRJ0036452",
+      "PRJ0036456",
+      "PRJ0036460",
+      "PRJ0036465",
+      "PRJ0036469",
+      "PRJ0036472",
+      "PRJ0036475",
+      "PRJ0036478",
+      "PRJ0036483",
+      "PRJ0036486"
+    ],
     "deleted": []
   },
-  "changeDetails": {},
-  "updatedFieldsByProject": {},
+  "changeDetails": {
+    "status": 2,
+    "manager": 19
+  },
+  "updatedFieldsByProject": {
+    "PRJ0024261": [
+      "progress"
+    ],
+    "PRJ0032840": [
+      "progress"
+    ],
+    "PRJ0035133": [
+      "manager"
+    ],
+    "PRJ0035140": [
+      "manager"
+    ],
+    "PRJ0035141": [
+      "manager"
+    ],
+    "PRJ0035628": [
+      "manager"
+    ],
+    "PRJ0035641": [
+      "manager"
+    ],
+    "PRJ0035645": [
+      "manager"
+    ],
+    "PRJ0036409": [
+      "manager"
+    ],
+    "PRJ0036439": [
+      "manager"
+    ],
+    "PRJ0036443": [
+      "manager"
+    ],
+    "PRJ0036452": [
+      "manager"
+    ],
+    "PRJ0036456": [
+      "manager"
+    ],
+    "PRJ0036460": [
+      "manager"
+    ],
+    "PRJ0036465": [
+      "manager"
+    ],
+    "PRJ0036469": [
+      "manager"
+    ],
+    "PRJ0036472": [
+      "manager"
+    ],
+    "PRJ0036475": [
+      "manager"
+    ],
+    "PRJ0036478": [
+      "manager"
+    ],
+    "PRJ0036483": [
+      "manager"
+    ],
+    "PRJ0036486": [
+      "manager"
+    ]
+  },
   "changeCounting": "unique ServiceNow records (number), not expanded roadmap lines"
 }
