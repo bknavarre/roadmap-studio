@@ -6,7 +6,7 @@ const dt=s=>s?new Date(String(s).slice(0,10)+'T00:00:00'):null,parts=s=>String(s
 class AppErrorBoundary extends Component{constructor(p){super(p);this.state={error:null}}static getDerivedStateFromError(error){return{error}}componentDidCatch(error,info){console.error('Roadmap Studio runtime error',error,info)}render(){if(this.state.error)return <div className="runtime-error"><h1>Roadmap Studio hit a runtime error</h1><p>{String(this.state.error?.message||this.state.error)}</p><button onClick={()=>{localStorage.removeItem('rm-v08');localStorage.removeItem('rm-v08-views');location.reload()}}>Reset saved view settings and reload</button></div>;return this.props.children}}
 
 const riskInfo=r=>{if(DONE.includes(r.status))return null;let now=new Date(),a=dt(r.start),b=dt(r.end);now=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(b&&b<now)return{kind:'overdue',days:Math.max(1,Math.floor((now-b)/DAY)),label:'Risk Past Due'};if(r.type!=='Project'||!a||!b||b<=a||now<=a)return null;let progress=Math.max(0,Math.min(100,Number(r.progress)||0)),progressDate=new Date(a.getTime()+(b-a)*(progress/100)),days=Math.floor((now-progressDate)/DAY);return days>30?{kind:'behind',days,label:'Possible Risk - Schedule'}:null};const isAtRisk=r=>!!riskInfo(r);
-const NNL_KEY='rm-nnl-order-v1',defaultBucket=st=>st==='Work in Progress'?'Now':(st==='Open'||st==='Pending')?'Next':(st==='Demand'||st==='Enhancement'||st==='Idea')?'Later':null;
+const NNL_SCHEMA=2,NNL_KEY='rm-nnl-order-v1',defaultBucket=st=>st==='Work in Progress'?'Now':(st==='Open'||st==='Pending')?'Next':(st==='Demand'||st==='Enhancement'||st==='Idea')?'Later':null;
 function App(){const initialURL=new URLSearchParams(location.search),initialPublished=initialURL.get('published')==='1',initialDirectorEdit=initialURL.get('edit')==='1',initialViewType=initialURL.get('view')||'pillar',initialName=initialURL.get('name')||'All',initialDisplay=initialURL.get('display')||'timeline',initialMode=initialURL.get('mode')||'FY';const[data,setData]=useState({items:[],sourceCount:0,expandedCount:0}),[published]=useState(initialPublished),[directorEdit]=useState(initialPublished&&initialDirectorEdit),[authReady,setAuthReady]=useState(initialPublished),[user,setUser]=useState(null),[home,setHome]=useState(!initialPublished),[space,setSpace]=useState(initialViewType),[view,setView]=useState(initialName),[q,setQ]=useState(''),[selected,setSelected]=useState(null),[settings,setSettings]=useState(false),[loadError,setLoadError]=useState(''),[roadmapStatus,setRoadmapStatus]=useState(null),[statusOpen,setStatusOpen]=useState(false),[doneOpen,setDoneOpen]=useState({}),[futureOpen,setFutureOpen]=useState(false),[sideCollapsed,setSideCollapsed]=useState(false),[dashboardFilter,setDashboardFilter]=useState(null),[swimlane,setSwimlane]=useState(()=>initialPublished&&initialDisplay==='swimlane'?(initialURL.get('board')==='pm'?{type:'pm'}:{type:'pillar',pillar:initialName}):null),[swimMode,setSwimMode]=useState(initialMode),[nnl,setNnl]=useState(()=>initialPublished&&initialDisplay==='nnl'),[nnlPillar,setNnlPillar]=useState(()=>initialPublished&&initialDisplay==='nnl'?initialName:null),[cfg,setCfg]=useState(()=>{let old=safeJSON('rm-v10',null)??safeJSON('rm-v08',{});return {...DEF,...old,colors:{...DEF.colors,...(old.colors||{}),Demand:(!old.colors?.Demand||old.colors.Demand==='#aca674')?DEF.colors.Demand:old.colors.Demand},statusOrder:Array.isArray(old.statusOrder)?old.statusOrder:DEF.statusOrder}}),[overrides,setOverrides]=useState(()=>safeJSON('rm-v10-views',safeJSON('rm-v08-views',{}))),[configSync,setConfigSync]=useState('Loading shared settings…');useEffect(()=>{if(published)return;let stop=()=>{};enableLocalAuth().catch(console.error).finally(()=>{stop=onAuthStateChanged(auth,u=>{setUser(u);setAuthReady(true)})});return()=>stop()},[published]);useEffect(()=>{
  const cfgRef=doc(db,'roadmapStudio','globalSettings'),viewsRef=doc(db,'roadmapStudio','viewOverrides');
  let cfgSeen=false,viewsSeen=false;
@@ -88,20 +88,21 @@ function NowNextLaterBoard({data,cfg,pillars,initialPillar,back,open,published=f
   setRemoteReady(false);setSaveState('Loading shared board…');
   const ref=doc(db,'nnlBoards',encodeURIComponent(pillar));
   return onSnapshot(ref,snap=>{
-   if(snap.exists()){
-    const v=snap.data()||{};
-setStore({order:{[pillar]:v.order||{}},bucket:v.bucket||{},promoted:v.promoted||{}});
-    setSaveState('Shared · Saved');
-   }else{
-    const local=safeJSON(NNL_KEY,{}),localOrder=local.order?.[pillar]||{},localBucket=local.bucket||{};
-const initial={order:{[pillar]:localOrder},bucket:localBucket,promoted:{}};
-    setStore(initial);
-    if(canEdit&&auth.currentUser){
-     setSaveState('Creating shared board…');
-setDoc(ref,{pillar,order:localOrder,bucket:localBucket,promoted:{},updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email||'admin'},{merge:true})
-      .catch(err=>{console.error('NNL initial save failed',err);setSaveState('Save failed')});
-    }else setSaveState('Shared board not initialized');
-   }
+const v=snap.exists()?(snap.data()||{}):null;
+    if(v&&v.schema===NNL_SCHEMA){
+     setStore({order:{[pillar]:v.order||{}},bucket:v.bucket||{},promoted:v.promoted||{}});
+     setSaveState('Shared · Saved');
+    }else{
+     // Missing or pre-supporting-section board: start clean so every other-pillar
+     // project begins in the Supporting section and only owned projects are ranked.
+     setStore({order:{[pillar]:{}},bucket:{},promoted:{}});
+     if(canEdit){
+      setSaveState('Resetting board…');
+      setDoc(ref,{pillar,schema:NNL_SCHEMA,order:{},bucket:{},promoted:{},updatedAt:serverTimestamp(),updatedBy:auth.currentUser?.email||(directorEdit?'director-link':'admin')})
+       .then(()=>setSaveState('Shared · Saved'))
+       .catch(err=>{console.error('NNL reset failed',err);setSaveState('Save failed')});
+     }else setSaveState('Shared · Saved');
+    }
    setRemoteReady(true);
   },err=>{console.error('NNL Firestore listener failed',err);setSaveState('Shared sync failed');setRemoteReady(true)});
  },[pillar,published]);
@@ -119,7 +120,7 @@ setDoc(ref,{pillar,order:localOrder,bucket:localBucket,promoted:{},updatedAt:ser
   setStore(next);setSaveState('Saving…');
   try{
    await setDoc(doc(db,'nnlBoards',encodeURIComponent(pillar)),{
-pillar,order:next.order[pillar]||{},bucket:next.bucket||{},promoted:next.promoted||{},updatedAt:serverTimestamp(),updatedBy:auth.currentUser?.email||(directorEdit?'director-link':'admin')
+pillar,schema:NNL_SCHEMA,order:next.order[pillar]||{},bucket:next.bucket||{},promoted:next.promoted||{},updatedAt:serverTimestamp(),updatedBy:auth.currentUser?.email||(directorEdit?'director-link':'admin')
    },{merge:true});
    localStorage.setItem(NNL_KEY,JSON.stringify(next));
    setSaveState('Shared · Saved');
@@ -134,7 +135,7 @@ pillar,order:next.order[pillar]||{},bucket:next.bucket||{},promoted:next.promote
  const listFor=bk=>{
    let have=rows.filter(x=>effBucket(x)===bk&&isRanked(x));
   let savedIds=(store.order[pillar]?.[bk])||[];
-  let present=savedIds.map(id=>byId[id]).filter(x=>x&&effBucket(x)===bk);
+let present=savedIds.map(id=>byId[id]).filter(x=>x&&effBucket(x)===bk&&isRanked(x));
   let presentSet=new Set(present.map(x=>x.id));
   let extra=have.filter(x=>!presentSet.has(x.id)).sort(fallbackSort);
   return[...present,...extra];
@@ -215,7 +216,7 @@ pillar,order:next.order[pillar]||{},bucket:next.bucket||{},promoted:next.promote
     let ord={...(store.order[pillar]||{})};
     Object.keys(ord).forEach(k=>{ord[k]=(ord[k]||[]).filter(v=>v!==id)});
     let np={...(store.promoted||{})};delete np[id];
-    let nb={...store.bucket};if(toBucket&&effBucket(x)!==toBucket)nb[id]=toBucket;
+let nb={...store.bucket};if(toBucket&&effBucket(x)!==toBucket)nb[id]=toBucket;else if(!toBucket)delete nb[id];
     persist({order:{...store.order,[pillar]:ord},bucket:nb,promoted:np});
    };
    const onSupportDragOver=e=>{
