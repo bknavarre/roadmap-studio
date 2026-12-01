@@ -1,40 +1,116 @@
 {
-  "lastSuccessfulRefresh": "2026-12-01T16:49:36.184817+00:00",
+  "lastSuccessfulRefresh": "2026-12-01T17:02:07.108108+00:00",
   "sourceRecords": 462,
   "roadmapLines": 593,
   "sources": {
     "Project": {
       "file": "PMO Daily Roadmunk - Projects.xlsx",
       "rows": 342,
-      "modifiedUtc": "2026-12-01T16:49:27.126787+00:00"
+      "modifiedUtc": "2026-12-01T17:01:57.910501+00:00"
     },
     "Demand": {
       "file": "PMO Daily Roadmunk - Demands.xlsx",
       "rows": 47,
-      "modifiedUtc": "2026-12-01T16:49:27.126503+00:00"
+      "modifiedUtc": "2026-12-01T17:01:57.910164+00:00"
     },
     "Enhancement": {
       "file": "PMO Daily Roadmunk - Enhancements.xlsx",
       "rows": 53,
-      "modifiedUtc": "2026-12-01T16:49:27.126787+00:00"
+      "modifiedUtc": "2026-12-01T17:01:57.910432+00:00"
     },
     "Idea": {
       "file": "PMO Daily Roadmunk - Ideas.xlsx",
       "rows": 20,
-      "modifiedUtc": "2026-12-01T16:49:27.126787+00:00"
+      "modifiedUtc": "2026-12-01T17:01:57.910432+00:00"
     }
   },
   "changes": {
     "new": 0,
-    "updated": 0,
+    "updated": 17,
     "deleted": 0
   },
   "changeRecords": {
     "new": [],
-    "updated": [],
+    "updated": [
+      "DMND0001419",
+      "DMND0001441",
+      "DMND0001447",
+      "ENHC0011070",
+      "ENHC0011113",
+      "PRJ0026512",
+      "PRJ0027111",
+      "PRJ0027190",
+      "PRJ0028192",
+      "PRJ0028293",
+      "PRJ0028383",
+      "PRJ0029000",
+      "PRJ0029655",
+      "PRJ0030014",
+      "PRJ0030022",
+      "PRJ0030591",
+      "PRJ0032829"
+    ],
     "deleted": []
   },
-  "changeDetails": {},
-  "updatedFieldsByProject": {},
+  "changeDetails": {
+    "status": 3,
+    "dates": 2,
+    "organization": 13
+  },
+  "updatedFieldsByProject": {
+    "DMND0001419": [
+      "teams"
+    ],
+    "DMND0001441": [
+      "teams"
+    ],
+    "DMND0001447": [
+      "teams"
+    ],
+    "ENHC0011070": [
+      "end",
+      "progress",
+      "status"
+    ],
+    "ENHC0011113": [
+      "end"
+    ],
+    "PRJ0026512": [
+      "progress"
+    ],
+    "PRJ0027111": [
+      "teams"
+    ],
+    "PRJ0027190": [
+      "teams"
+    ],
+    "PRJ0028192": [
+      "teams"
+    ],
+    "PRJ0028293": [
+      "teams"
+    ],
+    "PRJ0028383": [
+      "teams"
+    ],
+    "PRJ0029000": [
+      "teams"
+    ],
+    "PRJ0029655": [
+      "teams"
+    ],
+    "PRJ0030014": [
+      "teams"
+    ],
+    "PRJ0030022": [
+      "teams"
+    ],
+    "PRJ0030591": [
+      "teams"
+    ],
+    "PRJ0032829": [
+      "progress"
+    ]
+  },
   "changeCounting": "unique ServiceNow records (number), not expanded roadmap lines"
 }
