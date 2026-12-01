@@ -73,7 +73,8 @@ function NowNextLaterBoard({data,cfg,pillars,initialPillar,back,open,published=f
  const canEdit=!published||directorEdit;
  const[pillar,setPillar]=useState(initialPillar||pillars[0]||'');
  const[topMode,setTopMode]=useState('All');
- const[store,setStore]=useState({order:{},bucket:{}});
+ const[store,setStore]=useState({order:{},bucket:{},promoted:{}});
+ const[showSupport,setShowSupport]=useState(true);
  const[saveState,setSaveState]=useState('Loading shared board…');
  const[remoteReady,setRemoteReady]=useState(false);
  const[drag,setDrag]=useState(null);
@@ -89,15 +90,15 @@ function NowNextLaterBoard({data,cfg,pillars,initialPillar,back,open,published=f
   return onSnapshot(ref,snap=>{
    if(snap.exists()){
     const v=snap.data()||{};
-    setStore({order:{[pillar]:v.order||{}},bucket:v.bucket||{}});
+setStore({order:{[pillar]:v.order||{}},bucket:v.bucket||{},promoted:v.promoted||{}});
     setSaveState('Shared · Saved');
    }else{
     const local=safeJSON(NNL_KEY,{}),localOrder=local.order?.[pillar]||{},localBucket=local.bucket||{};
-    const initial={order:{[pillar]:localOrder},bucket:localBucket};
+const initial={order:{[pillar]:localOrder},bucket:localBucket,promoted:{}};
     setStore(initial);
     if(canEdit&&auth.currentUser){
      setSaveState('Creating shared board…');
-     setDoc(ref,{pillar,order:localOrder,bucket:localBucket,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email||'admin'},{merge:true})
+setDoc(ref,{pillar,order:localOrder,bucket:localBucket,promoted:{},updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email||'admin'},{merge:true})
       .catch(err=>{console.error('NNL initial save failed',err);setSaveState('Save failed')});
     }else setSaveState('Shared board not initialized');
    }
@@ -111,13 +112,14 @@ function NowNextLaterBoard({data,cfg,pillars,initialPillar,back,open,published=f
   Object.keys(nb).forEach(id=>{if(!liveIds.has(id)){delete nb[id];changed=true}});
   let current=store.order[pillar]||{},clean={};
   Object.entries(current).forEach(([bk,ids])=>{let filtered=(ids||[]).filter(id=>liveIds.has(id));if(filtered.length!==(ids||[]).length)changed=true;clean[bk]=filtered});
-  if(changed)persist({order:{...store.order,[pillar]:clean},bucket:nb});
+    let np={...(store.promoted||{})};Object.keys(np).forEach(id=>{if(!liveIds.has(id)){delete np[id];changed=true}});
+    if(changed)persist({order:{...store.order,[pillar]:clean},bucket:nb,promoted:np});
  },[data,remoteReady]);
  const persist=async next=>{
   setStore(next);setSaveState('Saving…');
   try{
    await setDoc(doc(db,'nnlBoards',encodeURIComponent(pillar)),{
-    pillar,order:next.order[pillar]||{},bucket:next.bucket||{},updatedAt:serverTimestamp(),updatedBy:auth.currentUser?.email||(directorEdit?'director-link':'admin')
+pillar,order:next.order[pillar]||{},bucket:next.bucket||{},promoted:next.promoted||{},updatedAt:serverTimestamp(),updatedBy:auth.currentUser?.email||(directorEdit?'director-link':'admin')
    },{merge:true});
    localStorage.setItem(NNL_KEY,JSON.stringify(next));
    setSaveState('Shared · Saved');
@@ -125,10 +127,12 @@ function NowNextLaterBoard({data,cfg,pillars,initialPillar,back,open,published=f
  };
  const rows=useMemo(()=>data.filter(x=>x.pillar===pillar&&!DONE.includes(x.status)),[data,pillar]);
  const byId=useMemo(()=>{let m={};rows.forEach(x=>m[x.id]=x);return m},[rows]);
- const effBucket=x=>store.bucket[x.id]||defaultBucket(x.status);
+   const effBucket=x=>store.bucket[x.id]||defaultBucket(x.status);
+   const isRanked=x=>nativeToPillar(x)||!!store.promoted?.[x.id];
+   const supportFor=bk=>rows.filter(x=>effBucket(x)===bk&&!isRanked(x)).sort((a,b)=>(a.end||'9999').localeCompare(b.end||'9999')||a.title.localeCompare(b.title));
  const fallbackSort=(a,b)=>(a.end||'9999').localeCompare(b.end||'9999')||a.title.localeCompare(b.title);
  const listFor=bk=>{
-  let have=rows.filter(x=>effBucket(x)===bk);
+   let have=rows.filter(x=>effBucket(x)===bk&&isRanked(x));
   let savedIds=(store.order[pillar]?.[bk])||[];
   let present=savedIds.map(id=>byId[id]).filter(x=>x&&effBucket(x)===bk);
   let presentSet=new Set(present.map(x=>x.id));
@@ -153,8 +157,10 @@ function NowNextLaterBoard({data,cfg,pillars,initialPillar,back,open,published=f
   if(fromBucket!==toBucket)nextOrder[pillar]={...nextOrder[pillar],[fromBucket]:fromList};
   let nextBucket={...store.bucket};
   if(fromBucket!==toBucket)nextBucket[id]=toBucket;
-  persist({order:nextOrder,bucket:nextBucket});
-  setLanded({id});
+    let nextPromoted={...(store.promoted||{})};
+    if(!nativeToPillar(byId[id]))nextPromoted[id]=true;
+    persist({order:nextOrder,bucket:nextBucket,promoted:nextPromoted});
+    setLanded({id});
   setTimeout(()=>setLanded(cur=>cur&&cur.id===id?null:cur),420);
  };
  const color=st=>cfg.colors?.[st]||'#7895a6';
@@ -185,6 +191,7 @@ function NowNextLaterBoard({data,cfg,pillars,initialPillar,back,open,published=f
   st.textContent=`@keyframes nnlDrop{0%{transform:scale(1.05);box-shadow:0 8px 18px rgba(41,79,104,.3)}50%{transform:scale(.99)}100%{transform:scale(1);box-shadow:0 1px 2px rgba(20,35,50,.06)}}`;
   document.head.appendChild(st);
  },[]);
+ useEffect(()=>{if(typeof document==='undefined'||document.getElementById('nnl-support-style'))return;let st=document.createElement('style');st.id='nnl-support-style';st.textContent='.nnl-support{margin-top:14px;padding:10px;border:1px dashed #cbd5dc;border-radius:8px;background:#f7f9fb}.nnl-support-head{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#72828d;margin-bottom:8px;display:flex;justify-content:space-between}.nnl-support-head span{background:#fff;border:1px solid #dce3e8;border-radius:999px;padding:0 7px;font-weight:600}.nnl-support-card{display:block;background:#fff;border:1px solid #e3e8ec;border-left:3px solid #aab5bd;border-radius:6px;padding:7px 9px;margin-bottom:6px}.nnl-support-title{display:block;font-size:11px;color:#5f707b;line-height:1.3}.nnl-support-meta{display:block;font-size:9px;color:#8a98a2;margin-top:2px}.nnl-support-empty{font-size:11px;color:#9aa6ae;text-align:center;padding:8px}.nnl-rank-btn{border:1px solid #cbd5dc;background:#fff;color:#294f68;border-radius:999px;padding:2px 8px;font-size:9px;font-weight:600;cursor:pointer;margin-top:5px}.nnl-rank-btn:hover{background:#eaf1f5}.nnl-support-toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:#526b7a;font-weight:600}';document.head.appendChild(st)},[]);
  const indexFromPointer=(container,clientY)=>{
   const cards=[...container.querySelectorAll('[data-nnl-card="1"]')].filter(n=>n.dataset.dragging!=='1');
   for(let i=0;i<cards.length;i++){let r=cards[i].getBoundingClientRect();if(clientY<r.top+r.height/2)return i}
@@ -203,7 +210,27 @@ function NowNextLaterBoard({data,cfg,pillars,initialPillar,back,open,published=f
   let idx=over?.bucket===bk?over.index:indexFromPointer(e.currentTarget,e.clientY);
   beginFlip();moveCard(drag.id,bk,idx);setDrag(null);setOver(null);
  };
- const onDragStart=(e,id,bk,idx)=>{
+   const demote=(id,toBucket)=>{
+    let x=byId[id];if(!x||nativeToPillar(x))return;
+    let ord={...(store.order[pillar]||{})};
+    Object.keys(ord).forEach(k=>{ord[k]=(ord[k]||[]).filter(v=>v!==id)});
+    let np={...(store.promoted||{})};delete np[id];
+    let nb={...store.bucket};if(toBucket&&effBucket(x)!==toBucket)nb[id]=toBucket;
+    persist({order:{...store.order,[pillar]:ord},bucket:nb,promoted:np});
+   };
+   const onSupportDragOver=e=>{
+    e.stopPropagation();
+    if(!canEdit||!drag||nativeToPillar(byId[drag.id]||{}))return;
+    e.preventDefault();e.dataTransfer.dropEffect='move';
+    if(over)setOver(null);
+   };
+   const onSupportDrop=(e,bk)=>{
+    e.stopPropagation();
+    if(!canEdit||!drag)return;
+    e.preventDefault();
+    demote(drag.id,bk);setDrag(null);setOver(null);
+   };
+   const onDragStart=(e,id,bk,idx)=>{
   if(!canEdit){e.preventDefault();return}
   e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',id);
   setDrag({id});setOver({bucket:bk,index:idx});
@@ -223,10 +250,27 @@ function NowNextLaterBoard({data,cfg,pillars,initialPillar,back,open,published=f
    <span style={{fontSize:9,padding:'3px 6px',borderRadius:999,background:`${color(x.status)}22`,color:dark(color(x.status),.28)}}>{x.type==='Idea'?(x.state||'Idea'):x.status}</span>
    {x.type==='Project'&&<span style={{fontSize:9,color:'#748590'}}>{x.progress??0}%</span>}
    {x.fc&&<span style={{fontSize:9,color:'#748590'}}>{x.fc}</span>}
-   {x.manager&&<span style={{fontSize:9,color:'#748590'}}>{x.manager}</span>}
-  </div>
+     {x.manager&&<span style={{fontSize:9,color:'#748590'}}>{x.manager}</span>}
+     {unrankBtn(x)}
+    </div>
  </div>;
- const dropIndicator=(bk,idx)=>drag&&over?.bucket===bk&&over?.index===idx?<div key={`drop-${bk}-${idx}`} className="nnl-drop-indicator"><span>Drop at position {idx+1}</span></div>:null;
+   const supportCard=x=><div key={x.id} data-nnl-support="1" draggable={canEdit}
+     onDragStart={e=>onDragStart(e,x.id,effBucket(x),0)} onDragEnd={onDragEndCancel} onClick={()=>open(x)}
+     className="nnl-support-card" style={{borderLeftColor:color(x.status),cursor:canEdit?'grab':'pointer',opacity:drag?.id===x.id?.4:1}}>
+    <span className="nnl-support-title">{x.title}</span>
+    <span className="nnl-support-meta">{x.number} · Owned by {x.origin||'another pillar'}</span>
+    {canEdit&&<button type="button" className="nnl-rank-btn" onClick={e=>{e.stopPropagation();moveCard(x.id,effBucket(x),listFor(effBucket(x)).length)}}>+ Add to rankings</button>}
+   </div>;
+   const unrankBtn=x=>canEdit&&!nativeToPillar(x)&&store.promoted?.[x.id]?<button type="button" className="nnl-rank-btn" onClick={e=>{e.stopPropagation();demote(x.id)}}>Move to supporting</button>:null;
+   const supportSection=bk=>{
+    let list=supportFor(bk);
+    if(!showSupport||(!list.length&&!(canEdit&&drag&&!nativeToPillar(byId[drag.id]||{}))))return null;
+    return <div className="nnl-support" onDragOver={onSupportDragOver} onDrop={e=>onSupportDrop(e,bk)}>
+     <div className="nnl-support-head">Supporting other pillars <span>{list.length}</span></div>
+     {list.length?list.map(supportCard):<div className="nnl-support-empty">Drop here to remove from rankings</div>}
+    </div>;
+   };
+   const dropIndicator=(bk,idx)=>drag&&over?.bucket===bk&&over?.index===idx?<div key={`drop-${bk}-${idx}`} className="nnl-drop-indicator"><span>Drop at position {idx+1}</span></div>:null;
  const bucketNodes=b=>{
   let visible=visibleFor(b.key),nodes=[];
   visible.forEach((x,i)=>{nodes.push(dropIndicator(b.key,i));nodes.push(card(x,b.key,i))});
@@ -236,8 +280,9 @@ function NowNextLaterBoard({data,cfg,pillars,initialPillar,back,open,published=f
  const toggle=<div style={{display:'flex',gap:8,alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',marginBottom:16}}>
    <div style={{display:'flex',border:'1px solid #cbd5dc',borderRadius:999,padding:2,background:'#fff'}}>
     <button onClick={()=>setTopMode('Top 10')} style={{border:0,borderRadius:999,padding:'7px 16px',cursor:'pointer',background:topMode==='Top 10'?'#294f68':'transparent',color:topMode==='Top 10'?'#fff':'#526b7a',fontWeight:600,fontSize:12}}>Top 10</button>
-    <button onClick={()=>setTopMode('All')} style={{border:0,borderRadius:999,padding:'7px 16px',cursor:'pointer',background:topMode==='All'?'#294f68':'transparent',color:topMode==='All'?'#fff':'#526b7a',fontWeight:600,fontSize:12}}>All</button>
-   </div>
+      <button onClick={()=>setTopMode('All')} style={{border:0,borderRadius:999,padding:'7px 16px',cursor:'pointer',background:topMode==='All'?'#294f68':'transparent',color:topMode==='All'?'#fff':'#526b7a',fontWeight:600,fontSize:12}}>All</button>
+     </div>
+     <label className="nnl-support-toggle"><span>Show supporting projects</span><button type="button" className={`toggle ${showSupport?'on':''}`} onClick={()=>setShowSupport(v=>!v)} aria-pressed={showSupport}><i/></button></label>
   </div>;
  return <main style={{height:published?'100vh':'calc(100vh - 96px)',width:'100%',background:'#f7f9fb',padding:'18px 22px 24px',display:'flex',flexDirection:'column',overflow:'hidden'}}>
   {directorEdit&&<div className="nnl-editor-banner"><strong>Director editing enabled</strong><span>Drag cards to reprioritize. Changes save for everyone who uses this pillar's links.</span></div>}
@@ -263,8 +308,9 @@ function NowNextLaterBoard({data,cfg,pillars,initialPillar,back,open,published=f
     </div>
     <div className="nnl-drop-column" onDragOver={e=>onColumnDragOver(e,b.key)} onDrop={e=>onColumnDrop(e,b.key)} style={{padding:12,overflow:'auto',flex:'1 1 auto',minHeight:120}}>
      {bucketNodes(b)}
-     {b.items.length===0&&<div style={{border:'1px dashed #dce3e8',borderRadius:7,padding:'18px 10px',textAlign:'center',color:'#9aa6ae',fontSize:12}}>{canEdit?'Drop here':'No items'}</div>}
-    </div>
+       {b.items.length===0&&<div style={{border:'1px dashed #dce3e8',borderRadius:7,padding:'18px 10px',textAlign:'center',color:'#9aa6ae',fontSize:12}}>{canEdit?'Drop here':'No items'}</div>}
+       {supportSection(b.key)}
+      </div>
    </div>)}
   </div>
  </main>
