@@ -1,27 +1,27 @@
 {
-  "lastSuccessfulRefresh": "2026-12-03T17:01:46.543954+00:00",
+  "lastSuccessfulRefresh": "2026-12-03T18:01:42.252142+00:00",
   "sourceRecords": 466,
   "roadmapLines": 597,
   "sources": {
     "Project": {
       "file": "PMO Daily Roadmunk - Projects.xlsx",
       "rows": 342,
-      "modifiedUtc": "2026-12-03T17:01:31.562103+00:00"
+      "modifiedUtc": "2026-12-03T18:01:28.166976+00:00"
     },
     "Demand": {
       "file": "PMO Daily Roadmunk - Demands.xlsx",
       "rows": 47,
-      "modifiedUtc": "2026-12-03T17:01:31.561857+00:00"
+      "modifiedUtc": "2026-12-03T18:01:28.166463+00:00"
     },
     "Enhancement": {
       "file": "PMO Daily Roadmunk - Enhancements.xlsx",
       "rows": 54,
-      "modifiedUtc": "2026-12-03T17:01:31.562103+00:00"
+      "modifiedUtc": "2026-12-03T18:01:28.166976+00:00"
     },
     "Idea": {
       "file": "PMO Daily Roadmunk - Ideas.xlsx",
       "rows": 23,
-      "modifiedUtc": "2026-12-03T17:01:31.562103+00:00"
+      "modifiedUtc": "2026-12-03T18:01:28.166976+00:00"
     }
   },
   "changes": {
@@ -32,25 +32,24 @@
   "changeRecords": {
     "new": [],
     "updated": [
-      "DMND0001474",
+      "PRJ0010058",
       "PRJ0020133",
-      "PRJ0037351"
+      "PRJ0032829"
     ],
     "deleted": []
   },
   "changeDetails": {
-    "status": 1,
-    "organization": 2
+    "status": 3
   },
   "updatedFieldsByProject": {
-    "DMND0001474": [
-      "campus"
+    "PRJ0010058": [
+      "risk"
     ],
     "PRJ0020133": [
       "progress"
     ],
-    "PRJ0037351": [
-      "campus"
+    "PRJ0032829": [
+      "progress"
     ]
   },
   "changeCounting": "unique ServiceNow records (number), not expanded roadmap lines"
