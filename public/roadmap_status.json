@@ -1,55 +1,53 @@
 {
-  "lastSuccessfulRefresh": "2026-12-08T15:01:47.512865+00:00",
-  "sourceRecords": 468,
-  "roadmapLines": 599,
+  "lastSuccessfulRefresh": "2026-12-08T16:02:49.984069+00:00",
+  "sourceRecords": 467,
+  "roadmapLines": 598,
   "sources": {
     "Project": {
       "file": "PMO Daily Roadmunk - Projects.xlsx",
       "rows": 344,
-      "modifiedUtc": "2026-12-08T15:01:33.431954+00:00"
+      "modifiedUtc": "2026-12-08T16:02:38.287944+00:00"
     },
     "Demand": {
       "file": "PMO Daily Roadmunk - Demands.xlsx",
-      "rows": 47,
-      "modifiedUtc": "2026-12-08T15:01:33.431703+00:00"
+      "rows": 46,
+      "modifiedUtc": "2026-12-08T16:02:38.287617+00:00"
     },
     "Enhancement": {
       "file": "PMO Daily Roadmunk - Enhancements.xlsx",
       "rows": 54,
-      "modifiedUtc": "2026-12-08T15:01:33.431954+00:00"
+      "modifiedUtc": "2026-12-08T16:02:38.287944+00:00"
     },
     "Idea": {
       "file": "PMO Daily Roadmunk - Ideas.xlsx",
       "rows": 23,
-      "modifiedUtc": "2026-12-08T15:01:33.431954+00:00"
+      "modifiedUtc": "2026-12-08T16:02:38.287944+00:00"
     }
   },
   "changes": {
     "new": 0,
-    "updated": 3,
-    "deleted": 0
+    "updated": 2,
+    "deleted": 1
   },
   "changeRecords": {
     "new": [],
     "updated": [
-      "PRJ0026464",
-      "PRJ0026662",
-      "PRJ0032833"
+      "PRJ0030688",
+      "PRJ0032840"
     ],
-    "deleted": []
+    "deleted": [
+      "DMND0001327"
+    ]
   },
   "changeDetails": {
-    "status": 2,
-    "dates": 1
+    "status": 1,
+    "organization": 1
   },
   "updatedFieldsByProject": {
-    "PRJ0026464": [
-      "progress"
+    "PRJ0030688": [
+      "campus"
     ],
-    "PRJ0026662": [
-      "end"
-    ],
-    "PRJ0032833": [
+    "PRJ0032840": [
       "progress"
     ]
   },
