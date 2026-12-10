@@ -1,51 +1,73 @@
 {
-  "lastSuccessfulRefresh": "2026-12-10T15:01:59.261973+00:00",
-  "sourceRecords": 467,
-  "roadmapLines": 599,
+  "lastSuccessfulRefresh": "2026-12-10T16:02:14.215010+00:00",
+  "sourceRecords": 469,
+  "roadmapLines": 601,
   "sources": {
     "Project": {
       "file": "PMO Daily Roadmunk - Projects.xlsx",
       "rows": 343,
-      "modifiedUtc": "2026-12-10T15:01:47.379225+00:00"
+      "modifiedUtc": "2026-12-10T16:02:04.684782+00:00"
     },
     "Demand": {
       "file": "PMO Daily Roadmunk - Demands.xlsx",
-      "rows": 46,
-      "modifiedUtc": "2026-12-10T15:01:47.378887+00:00"
+      "rows": 47,
+      "modifiedUtc": "2026-12-10T16:02:04.684489+00:00"
     },
     "Enhancement": {
       "file": "PMO Daily Roadmunk - Enhancements.xlsx",
-      "rows": 55,
-      "modifiedUtc": "2026-12-10T15:01:47.379225+00:00"
+      "rows": 56,
+      "modifiedUtc": "2026-12-10T16:02:04.684782+00:00"
     },
     "Idea": {
       "file": "PMO Daily Roadmunk - Ideas.xlsx",
       "rows": 23,
-      "modifiedUtc": "2026-12-10T15:01:47.379225+00:00"
+      "modifiedUtc": "2026-12-10T16:02:04.684782+00:00"
     }
   },
   "changes": {
-    "new": 0,
-    "updated": 2,
+    "new": 2,
+    "updated": 6,
     "deleted": 0
   },
   "changeRecords": {
-    "new": [],
+    "new": [
+      "DMND0001492",
+      "ENHC0010119"
+    ],
     "updated": [
-      "PRJ0010093",
-      "PRJ0030498"
+      "ENHC0010168",
+      "PRJ0030498",
+      "PRJ0032103",
+      "PRJ0032823",
+      "PRJ0032840",
+      "PRJ0033427"
     ],
     "deleted": []
   },
   "changeDetails": {
-    "status": 2
+    "status": 6,
+    "dates": 1
   },
   "updatedFieldsByProject": {
-    "PRJ0010093": [
-      "risk"
+    "ENHC0010168": [
+      "end",
+      "progress",
+      "start"
     ],
     "PRJ0030498": [
-      "risk"
+      "progress"
+    ],
+    "PRJ0032103": [
+      "progress"
+    ],
+    "PRJ0032823": [
+      "progress"
+    ],
+    "PRJ0032840": [
+      "progress"
+    ],
+    "PRJ0033427": [
+      "progress"
     ]
   },
   "changeCounting": "unique ServiceNow records (number), not expanded roadmap lines"
