@@ -1,95 +1,55 @@
 {
-  "lastSuccessfulRefresh": "2026-12-10T00:01:19.724149+00:00",
+  "lastSuccessfulRefresh": "2026-12-10T12:01:11.234394+00:00",
   "sourceRecords": 467,
   "roadmapLines": 599,
   "sources": {
     "Project": {
       "file": "PMO Daily Roadmunk - Projects.xlsx",
       "rows": 343,
-      "modifiedUtc": "2026-12-10T00:01:08.697648+00:00"
+      "modifiedUtc": "2026-12-10T12:01:03.323701+00:00"
     },
     "Demand": {
       "file": "PMO Daily Roadmunk - Demands.xlsx",
       "rows": 46,
-      "modifiedUtc": "2026-12-10T00:01:08.697334+00:00"
+      "modifiedUtc": "2026-12-10T12:01:03.323339+00:00"
     },
     "Enhancement": {
       "file": "PMO Daily Roadmunk - Enhancements.xlsx",
       "rows": 55,
-      "modifiedUtc": "2026-12-10T00:01:08.697648+00:00"
+      "modifiedUtc": "2026-12-10T12:01:03.323632+00:00"
     },
     "Idea": {
       "file": "PMO Daily Roadmunk - Ideas.xlsx",
       "rows": 23,
-      "modifiedUtc": "2026-12-10T00:01:08.697648+00:00"
+      "modifiedUtc": "2026-12-10T12:01:03.323632+00:00"
     }
   },
   "changes": {
     "new": 0,
-    "updated": 13,
+    "updated": 3,
     "deleted": 0
   },
   "changeRecords": {
     "new": [],
     "updated": [
-      "PRJ0010072",
-      "PRJ0010099",
-      "PRJ0015139",
-      "PRJ0018715",
-      "PRJ0018939",
-      "PRJ0021547",
-      "PRJ0023355",
-      "PRJ0024049",
-      "PRJ0024050",
-      "PRJ0024703",
-      "PRJ0030919",
-      "PRJ0030924",
-      "PRJ0037354"
+      "PRJ0032103",
+      "PRJ0033427",
+      "PRJ0037094"
     ],
     "deleted": []
   },
   "changeDetails": {
-    "organization": 13
+    "status": 3
   },
   "updatedFieldsByProject": {
-    "PRJ0010072": [
-      "fc"
+    "PRJ0032103": [
+      "progress"
     ],
-    "PRJ0010099": [
-      "fc"
+    "PRJ0033427": [
+      "progress"
     ],
-    "PRJ0015139": [
-      "fc"
-    ],
-    "PRJ0018715": [
-      "fc"
-    ],
-    "PRJ0018939": [
-      "fc"
-    ],
-    "PRJ0021547": [
-      "fc"
-    ],
-    "PRJ0023355": [
-      "fc"
-    ],
-    "PRJ0024049": [
-      "fc"
-    ],
-    "PRJ0024050": [
-      "fc"
-    ],
-    "PRJ0024703": [
-      "fc"
-    ],
-    "PRJ0030919": [
-      "fc"
-    ],
-    "PRJ0030924": [
-      "fc"
-    ],
-    "PRJ0037354": [
-      "fc"
+    "PRJ0037094": [
+      "progress"
     ]
   },
   "changeCounting": "unique ServiceNow records (number), not expanded roadmap lines"
