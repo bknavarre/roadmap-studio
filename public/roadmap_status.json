@@ -1,72 +1,42 @@
 {
-  "lastSuccessfulRefresh": "2026-12-10T23:01:25.255678+00:00",
-  "sourceRecords": 469,
-  "roadmapLines": 601,
+  "lastSuccessfulRefresh": "2026-12-11T00:02:26.955627+00:00",
+  "sourceRecords": 470,
+  "roadmapLines": 604,
   "sources": {
     "Project": {
       "file": "PMO Daily Roadmunk - Projects.xlsx",
-      "rows": 343,
-      "modifiedUtc": "2026-12-10T23:01:15.464836+00:00"
+      "rows": 344,
+      "modifiedUtc": "2026-12-11T00:02:15.044075+00:00"
     },
     "Demand": {
       "file": "PMO Daily Roadmunk - Demands.xlsx",
       "rows": 47,
-      "modifiedUtc": "2026-12-10T23:01:15.464546+00:00"
+      "modifiedUtc": "2026-12-11T00:02:15.043683+00:00"
     },
     "Enhancement": {
       "file": "PMO Daily Roadmunk - Enhancements.xlsx",
       "rows": 56,
-      "modifiedUtc": "2026-12-10T23:01:15.464836+00:00"
+      "modifiedUtc": "2026-12-11T00:02:15.044075+00:00"
     },
     "Idea": {
       "file": "PMO Daily Roadmunk - Ideas.xlsx",
       "rows": 23,
-      "modifiedUtc": "2026-12-10T23:01:15.464836+00:00"
+      "modifiedUtc": "2026-12-11T00:02:15.044075+00:00"
     }
   },
   "changes": {
-    "new": 0,
-    "updated": 6,
+    "new": 1,
+    "updated": 0,
     "deleted": 0
   },
   "changeRecords": {
-    "new": [],
-    "updated": [
-      "PRJ0010108",
-      "PRJ0026999",
-      "PRJ0030924",
-      "PRJ0032840",
-      "PRJ0033427",
-      "PRJ0037350"
+    "new": [
+      "PRJ0039859"
     ],
+    "updated": [],
     "deleted": []
   },
-  "changeDetails": {
-    "status": 4,
-    "dates": 2
-  },
-  "updatedFieldsByProject": {
-    "PRJ0010108": [
-      "progress"
-    ],
-    "PRJ0026999": [
-      "progress"
-    ],
-    "PRJ0030924": [
-      "end",
-      "fiscalYear",
-      "start"
-    ],
-    "PRJ0032840": [
-      "progress"
-    ],
-    "PRJ0033427": [
-      "progress"
-    ],
-    "PRJ0037350": [
-      "end",
-      "start"
-    ]
-  },
+  "changeDetails": {},
+  "updatedFieldsByProject": {},
   "changeCounting": "unique ServiceNow records (number), not expanded roadmap lines"
 }
