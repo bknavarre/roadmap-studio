@@ -1,48 +1,51 @@
 {
-  "lastSuccessfulRefresh": "2026-12-15T21:01:35.159759+00:00",
-  "sourceRecords": 470,
-  "roadmapLines": 604,
+  "lastSuccessfulRefresh": "2026-12-15T22:01:59.208661+00:00",
+  "sourceRecords": 467,
+  "roadmapLines": 601,
   "sources": {
     "Project": {
       "file": "PMO Daily Roadmunk - Projects.xlsx",
       "rows": 344,
-      "modifiedUtc": "2026-12-15T21:01:22.535407+00:00"
+      "modifiedUtc": "2026-12-15T22:01:48.135489+00:00"
     },
     "Demand": {
       "file": "PMO Daily Roadmunk - Demands.xlsx",
       "rows": 47,
-      "modifiedUtc": "2026-12-15T21:01:22.534957+00:00"
+      "modifiedUtc": "2026-12-15T22:01:48.135164+00:00"
     },
     "Enhancement": {
       "file": "PMO Daily Roadmunk - Enhancements.xlsx",
       "rows": 56,
-      "modifiedUtc": "2026-12-15T21:01:22.535407+00:00"
+      "modifiedUtc": "2026-12-15T22:01:48.135489+00:00"
     },
     "Idea": {
       "file": "PMO Daily Roadmunk - Ideas.xlsx",
-      "rows": 23,
-      "modifiedUtc": "2026-12-15T21:01:22.535407+00:00"
+      "rows": 20,
+      "modifiedUtc": "2026-12-15T22:01:48.135489+00:00"
     }
   },
   "changes": {
     "new": 0,
     "updated": 1,
-    "deleted": 0
+    "deleted": 3
   },
   "changeRecords": {
     "new": [],
     "updated": [
-      "ENHC0011113"
+      "PRJ0032833"
     ],
-    "deleted": []
+    "deleted": [
+      "IDEA0001175",
+      "IDEA0001183",
+      "IDEA0001211"
+    ]
   },
   "changeDetails": {
     "status": 1
   },
   "updatedFieldsByProject": {
-    "ENHC0011113": [
-      "progress",
-      "status"
+    "PRJ0032833": [
+      "progress"
     ]
   },
   "changeCounting": "unique ServiceNow records (number), not expanded roadmap lines"
