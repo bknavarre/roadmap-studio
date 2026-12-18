@@ -1,6 +1,6 @@
 ﻿Group,Name,View,URL
-Pillar,AI AND AUTOMATION,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=AI+AND+AUTOMATION&display=timeline&published=1
-Pillar,AI AND AUTOMATION,Swimlane,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=AI+AND+AUTOMATION&display=swimlane&published=1&mode=FY
+Pillar,AIA,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=AIA&display=timeline&published=1
+Pillar,AIA,Swimlane,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=AIA&display=swimlane&published=1&mode=FY
 Pillar,ARDC,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=ARDC&display=timeline&published=1
 Pillar,ARDC,Swimlane,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=ARDC&display=swimlane&published=1&mode=FY
 Pillar,B&CS,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=B%26CS&display=timeline&published=1
@@ -15,6 +15,8 @@ Pillar,HCM,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=
 Pillar,HCM,Swimlane,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=HCM&display=swimlane&published=1&mode=FY
 Pillar,IAS & SI,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=IAS+%26+SI&display=timeline&published=1
 Pillar,IAS & SI,Swimlane,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=IAS+%26+SI&display=swimlane&published=1&mode=FY
+Pillar,INNOVATION,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=INNOVATION&display=timeline&published=1
+Pillar,INNOVATION,Swimlane,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=INNOVATION&display=swimlane&published=1&mode=FY
 Pillar,ISO,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=ISO&display=timeline&published=1
 Pillar,ISO,Swimlane,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=ISO&display=swimlane&published=1&mode=FY
 Pillar,OTIS,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=OTIS&display=timeline&published=1
@@ -25,6 +27,8 @@ Pillar,SWIS,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name
 Pillar,SWIS,Swimlane,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=SWIS&display=swimlane&published=1&mode=FY
 Pillar,SYSOPS,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=SYSOPS&display=timeline&published=1
 Pillar,SYSOPS,Swimlane,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=SYSOPS&display=swimlane&published=1&mode=FY
+Pillar,TECH DEBT,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=TECH+DEBT&display=timeline&published=1
+Pillar,TECH DEBT,Swimlane,https://bknavarre.github.io/roadmap-studio/?view=pillar&name=TECH+DEBT&display=swimlane&published=1&mode=FY
 Campus,SFA,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=campus&name=SFA&display=timeline&published=1
 Campus,SFA,Swimlane,https://bknavarre.github.io/roadmap-studio/?view=campus&name=SFA&display=swimlane&published=1&mode=FY
 Campus,TACC,Roadmap,https://bknavarre.github.io/roadmap-studio/?view=campus&name=TACC&display=timeline&published=1
