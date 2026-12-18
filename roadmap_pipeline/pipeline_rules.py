@@ -129,13 +129,19 @@ def normalize_pillar_name(value):
 
 
 def apply_roadmap_pillar_rules(out):
-    """Classify roadmap subpillars; preserve original department and project manager."""
     committee = out["Functional Committee"].fillna("").astype(str).str.strip().str.upper()
     pillar = out["Pillar"].fillna("").astype(str).str.strip().str.upper().map(normalize_pillar_name)
+    manager = out["Project Manager"].fillna("").astype(str).str.strip().str.upper()
     out["Pillar"] = pillar
-    out.loc[committee.eq("CAMPUS LED PROJECTS") & pillar.isin(["SWIS", "SIS SERVICES", "TECH DEBT"]), "Pillar"] = "TECH DEBT"
-    out.loc[committee.isin(["SYSTEMWIDE INFORMATION SERVICES (SWIS)", "SWIS"]) & pillar.isin(["SWIS", "SIS SERVICES", "INNOVATION"]), "Pillar"] = "INNOVATION"
-    out.loc[committee.isin(["AI AND AUTOMATION", "AI AND AUTOMATION (AIA)", "AIA", "IAS", "INTELLIGENT AUTOMATION SERVICES"]) & pillar.isin(["SIS SERVICES", "AIA"]), "Pillar"] = "AIA"
+    tech = committee.eq("CAMPUS LED PROJECTS") & pillar.isin(["SWIS", "SIS SERVICES", "TECH DEBT"])
+    innovation = committee.isin(["SYSTEMWIDE INFORMATION SERVICES (SWIS)", "SWIS"]) & pillar.isin(["SWIS", "SIS SERVICES", "INNOVATION"])
+    out.loc[tech, "Pillar"] = "TECH DEBT"
+    out.loc[innovation, "Pillar"] = "INNOVATION"
+    # Known ownership exception: Arden's SWIS work belongs to Tech Debt.
+    arden = manager.eq("ARDEN DUDEK") & pillar.isin(["SWIS", "SIS SERVICES", "TECH DEBT", "INNOVATION"])
+    out.loc[arden, "Pillar"] = "TECH DEBT"
+    aia = committee.isin(["AI AND AUTOMATION", "AI AND AUTOMATION (AIA)", "AIA", "IAS", "INTELLIGENT AUTOMATION SERVICES"]) & pillar.isin(["SIS SERVICES", "AIA"])
+    out.loc[aia, "Pillar"] = "AIA"
     return out
 
 def service_now_link(endpoint, number):
