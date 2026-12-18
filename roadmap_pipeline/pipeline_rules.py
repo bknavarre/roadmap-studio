@@ -115,7 +115,7 @@ def normalize_pillar_name(value):
         "OTIS": ["TECH INFOR", "TECH INFO", "OTIS", "TECH INFOR SERVICES", "TECH INFO SERVICES", "TECH AND INFO SERVICES"],
         "ISO": ["INFORMATION SECURITY", "ISO", "INFORMATION SECURITY OFFICE"],
         "B&CS": ["B&CS", "B & CS", "SHARED INFORMATION"],
-        "IAS": ["IAS", "INTELLIGENT AUTOMATION SERVICES"],
+        "AIA": ["AIA", "IAS", "AI AND AUTOMATION", "AI AND AUTOMATION (AIA)", "INTELLIGENT AUTOMATION SERVICES"],
         "SWIS": ["SWIS", "SYSTEMWIDE INFO SERVICES"],
         "FMS": ["FMS"], "HCM": ["HCM"], "ARDC": ["ARDC"], "BI": ["BI"],
         "PMO": ["PMO"], "CS": ["CS"],
@@ -127,6 +127,16 @@ def normalize_pillar_name(value):
             return acronym
     return text
 
+
+def apply_roadmap_pillar_rules(out):
+    """Classify roadmap subpillars; preserve original department and project manager."""
+    committee = out["Functional Committee"].fillna("").astype(str).str.strip().str.upper()
+    pillar = out["Pillar"].fillna("").astype(str).str.strip().str.upper().map(normalize_pillar_name)
+    out["Pillar"] = pillar
+    out.loc[committee.eq("CAMPUS LED PROJECTS") & pillar.isin(["SWIS", "SIS SERVICES", "TECH DEBT"]), "Pillar"] = "TECH DEBT"
+    out.loc[committee.isin(["SYSTEMWIDE INFORMATION SERVICES (SWIS)", "SWIS"]) & pillar.isin(["SWIS", "SIS SERVICES", "INNOVATION"]), "Pillar"] = "INNOVATION"
+    out.loc[committee.isin(["AI AND AUTOMATION", "AI AND AUTOMATION (AIA)", "AIA", "IAS", "INTELLIGENT AUTOMATION SERVICES"]) & pillar.isin(["SIS SERVICES", "AIA"]), "Pillar"] = "AIA"
+    return out
 
 def service_now_link(endpoint, number):
     endpoint = endpoint.removesuffix(".do")
@@ -287,11 +297,7 @@ def process_df(df, record_type="Project"):
     blank = out["Pillar"].fillna("").astype(str).str.strip().eq("")
     out.loc[blank, ["Originating Pillar", "Pillar"]] = "OTIS"
 
-    ias = out["Functional Committee"].fillna("").astype(str).str.contains(
-        "INTELLIGENT AUTOMATION SERVICES", case=False, na=False
-    )
-    out.loc[ias, ["Department_Raw", "Originating Pillar", "Pillar"]] = "IAS"
-    out.loc[ias, "Teams"] = "IAS - INTELLIGENT AUTOMATION SERVICES"
+    out = apply_roadmap_pillar_rules(out)
     arc = out["Department_Raw"].fillna("").astype(str).str.strip().str.upper().isin(["ARC", "ACCOUNTING RESOURCE CENTER"])
     out.loc[arc, ["Functional Committee", "Originating Pillar", "Pillar"]] = "ARC"
 
@@ -375,10 +381,7 @@ def process_ideas_df(df):
     out["Cleaned_Fiscal_Year_Value"] = out["End Date"].apply(derive_fy_from_date)
     out["Cleaned_Area_List"] = ""
 
-    swis = out["Department_Raw"].eq("SWIS")
-    out.loc[swis, ["Functional Committee", "Pillar", "Originating Pillar"]] = "SWIS"
-    ias = out["Functional Committee"].str.contains("INTELLIGENT AUTOMATION SERVICES", case=False, na=False)
-    out.loc[ias, ["Department_Raw", "Originating Pillar", "Pillar"]] = "IAS"
+    out = apply_roadmap_pillar_rules(out)
     arc = out["Department_Raw"].isin(["ARC", "ACCOUNTING RESOURCE CENTER"])
     out.loc[arc, ["Functional Committee", "Originating Pillar", "Pillar"]] = "ARC"
 
